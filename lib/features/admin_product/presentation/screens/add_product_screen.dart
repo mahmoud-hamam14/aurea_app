@@ -2,7 +2,11 @@ import 'dart:io';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+<<<<<<< HEAD
 import '../../../../core/theme/themes.dart';
+=======
+import '../../../../core/theme/app_theme.dart';
+>>>>>>> 7ee282b747e296b3e00e877993caedf1a4a9bde0
 import '../widgets/add_product_app_bar.dart';
 import '../widgets/aurea_text_area.dart';
 import '../widgets/aurea_text_field.dart';
@@ -11,16 +15,22 @@ import '../widgets/section_card.dart';
 import '../../data/models/product_model.dart';
 import '../cubits/product_cubit.dart';
 import '../cubits/product_state.dart';
+<<<<<<< HEAD
 import 'package:nti_ecommerce_team4/generated/l10n.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/theme/app_colors.dart';
+=======
+import '../../data/date_source/product_service.dart';
+>>>>>>> 7ee282b747e296b3e00e877993caedf1a4a9bde0
 
 class AddProductPage extends StatefulWidget {
   const AddProductPage({super.key});
+  
 
   @override
   State<AddProductPage> createState() => _AddProductPageState();
 }
+
 
 class _AddProductPageState extends State<AddProductPage> {
   final sellerId = TextEditingController(text: "d051dbf3-f5d8-410d-0e50-08de06562562");
@@ -55,6 +65,7 @@ class _AddProductPageState extends State<AddProductPage> {
     super.dispose();
   }
 
+<<<<<<< HEAD
   void _onSavePressed() {
     final s = S.of(context);
     if (nameEn.text.isEmpty || price.text.isEmpty) {
@@ -85,6 +96,29 @@ class _AddProductPageState extends State<AddProductPage> {
       description: descEn.text,
       descriptionArabic: descAr.text,
       coverPictureUrl: finalImageUrl,
+=======
+  void _save() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: isDark
+            ? AppColors.lightSurface
+            : AppColors.darkSurface,
+        content: Text(
+          'Product saved successfully',
+          style:
+              (isDark
+                      ? AppTextStyles.bodyMedium.copyWith(
+                          color: AppColors.lightTextPrimary,
+                        )
+                      : AppTextStyles.bodyMedium.copyWith(
+                          color: AppColors.darkTextPrimary,
+                        ))
+                  .copyWith(fontWeight: FontWeight.w600),
+        ),
+      ),
+>>>>>>> 7ee282b747e296b3e00e877993caedf1a4a9bde0
     );
     
     context.read<ProductCubit>().addProduct(product);
@@ -95,6 +129,7 @@ class _AddProductPageState extends State<AddProductPage> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final s = S.of(context);
 
+<<<<<<< HEAD
     return BlocListener<ProductCubit, ProductState>(
       listener: (context, state) {
         if (state is ProductLoaded) {
@@ -105,12 +140,17 @@ class _AddProductPageState extends State<AddProductPage> {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message), backgroundColor: Colors.red));
         }
       },
+=======
+    return BlocProvider(
+      create: (context) => ProductCubit(ProductService())..loadProducts(),
+>>>>>>> 7ee282b747e296b3e00e877993caedf1a4a9bde0
       child: Scaffold(
         body: SafeArea(
           child: Column(
             children: [
               AddProductAppBar(onClose: () => Navigator.maybePop(context)),
               Expanded(
+<<<<<<< HEAD
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final bool isWide = constraints.maxWidth > 900;
@@ -151,6 +191,128 @@ class _AddProductPageState extends State<AddProductPage> {
                       ),
                     );
                   },
+=======
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SectionCard(
+                        title: 'Product Image',
+                        child: ImageDropzone(),
+                      ),
+                      const SizedBox(height: 16),
+                      SectionCard(
+                        title: 'Basic Information',
+                        child: Column(
+                          children: [
+                            AureaTextField(
+                              label: 'Seller ID',
+                              hint: 'e.g. d051dbf3...',
+                              controller: sellerId,
+                            ),
+                            const SizedBox(height: 14),
+                            AureaTextField(
+                              label: 'Product Name',
+                              hint: 'e.g. Aurelia...',
+                              controller: nameEn,
+                            ),
+                            const SizedBox(height: 14),
+                            AureaTextField(
+                              label: 'Product Name (Arabic)',
+                              hint: 'اسم المنتج',
+                              controller: nameAr,
+                              rtl: true,
+                            ),
+                            const SizedBox(height: 14),
+                            AureaTextField(
+                              label: 'Price (SAR)',
+                              hint: '0.00',
+                              controller: price,
+                              keyboardType: const TextInputType.numberWithOptions(
+                                decimal: true,
+                              ),
+                              suffix: 'SAR',
+                            ),
+                            const SizedBox(height: 14),
+                            AureaTextField(
+                              label: 'Stock',
+                              hint: '1',
+                              controller: stock,
+                              keyboardType: TextInputType.number,
+                            ),
+                            const SizedBox(height: 14),
+                            AureaTextField(
+                              label: 'Color',
+                              hint: 'e.g. 18K Yellow Gold',
+                              controller: color,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      SectionCard(
+                        title: 'Product Narrative',
+                        child: Column(
+                          children: [
+                            AureaTextArea(
+                              label: 'Description',
+                              hint: 'Describe the craftsmanship...',
+                              controller: descEn,
+                            ),
+                            const SizedBox(height: 14),
+                            AureaTextArea(
+                              label: 'Description (Arabic)',
+                              hint: 'وصف المنتج...',
+                              controller: descAr,
+                              rtl: true,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 52,
+                        child: ElevatedButton(
+                          onPressed: ()async {
+                            final product = ProductModel(
+                              sellerId: sellerId.text,
+                              name: nameEn.text,
+                              nameArabic: nameAr.text,
+                              price: int.tryParse(price.text),
+                              stock: int.tryParse(stock.text),
+                              color: color.text,
+                              description: descEn.text,
+                              descriptionArabic: descAr.text,
+                            );
+                           await context.read<ProductCubit>().addProduct(product);
+                            context.read<ProductCubit>().loadProducts();
+                            _save();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.gold,
+                            foregroundColor: isDark
+                                ? AppColors.darkBackground
+                                : AppColors.white,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          ),
+                          child: Text(
+                            'Save Product',
+                            style: AppTextStyles.buttonText.copyWith(
+                              color: isDark
+                                  ? AppColors.darkBackground
+                                  : AppColors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+>>>>>>> 7ee282b747e296b3e00e877993caedf1a4a9bde0
                 ),
               ),
             ],
@@ -159,6 +321,7 @@ class _AddProductPageState extends State<AddProductPage> {
       ),
     );
   }
+<<<<<<< HEAD
 
   Widget _buildForm(bool isDark, S s) {
     return Column(
@@ -210,3 +373,6 @@ class _AddProductPageState extends State<AddProductPage> {
     );
   }
 }
+=======
+}
+>>>>>>> 7ee282b747e296b3e00e877993caedf1a4a9bde0
